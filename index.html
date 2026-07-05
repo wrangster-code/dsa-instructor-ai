@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Instructor AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">🤖</span> DSA Mentor AI
+            </div>
+            <nav>
+                <ul>
+                    <li id="nav-dashboard" class="active">Dashboard</li>
+                    <li id="nav-history">History</li>
+                    <li id="nav-tutorials">Tutorials</li>
+                    <li id="nav-playground">Playground</li>
+                    <li id="nav-settings">Settings</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="qa-section">
+                <h2><span class="icon">❓</span> Ask a DSA Question</h2>
+                
+                <div class="info-box">
+                    <strong>ℹ️ How to use:</strong> Ask any coding problem related to Data Structures and Algorithms (e.g., Arrays, Graphs, DP). The AI is specialized for DSA prep.
+                    <br><br>
+                    <em>For non-coding questions, responses will be rejected!</em>
+                </div>
+
+                <div class="input-area">
+                    <label for="user-input">>_ Your Coding Question</label>
+                    <textarea id="user-input" placeholder="E.g., How do I implement Dijkstra's algorithm in C++?"></textarea>
+                    <button id="ask-btn">
+                        <span class="send-icon">🚀</span> Ask DSA Instructor
+                    </button>
+                </div>
+            </section>
+
+            <section class="response-section">
+                <h2><span class="icon">🎓</span> Instructor's Response</h2>
+                <div id="response-box" class="response-box">
+                    Awaiting your query...
+                </div>
+            </section>
+
+            <section id="history-section" style="display: none;">
+                <h2><span class="icon">📜</span> Question History</h2>
+                <div id="history-container">
+                    </div>
+                <button id="clear-history-btn" style="margin-top: 20px; background-color: #ef4444;">
+                    🗑️ Clear History
+                </button>
+            </section>
+
+            <section id="tutorials-section" style="display: none;">
+                <h2><span class="icon">📚</span> Core DSA Tutorials (C++)</h2>
+                <div class="info-box">
+                    Select a topic below. The AI Instructor will generate a comprehensive crash course with C++ examples and time complexity breakdowns.
+                </div>
+                
+                <div class="tutorial-grid">
+                    <div class="tutorial-card" data-topic="Dynamic Programming (DP)">
+                        <h3>Dynamic Programming</h3>
+                        <p>Master memoization and tabulation techniques.</p>
+                    </div>
+                    <div class="tutorial-card" data-topic="Graph Theory (BFS & DFS)">
+                        <h3>Graph Theory</h3>
+                        <p>Traversals, shortest paths, and cycles in C++.</p>
+                    </div>
+                    <div class="tutorial-card" data-topic="Advanced Trees & BST">
+                        <h3>Trees & BST</h3>
+                        <p>Hierarchical structures and balancing concepts.</p>
+                    </div>
+                    <div class="tutorial-card" data-topic="Two Pointers & Sliding Window">
+                        <h3>Array Techniques</h3>
+                        <p>Optimize time complexity for array/string problems.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="playground-section" style="display: none;">
+                <h2><span class="icon">💻</span> Code Review Playground</h2>
+                <div class="info-box" style="border-left-color: #f59e0b; background-color: #451a03;">
+                    <strong>⚠️ Strict Review Mode:</strong> Paste your C++ code below. The AI will not answer general questions here; it will only review your code for bugs, edge cases, and Time/Space complexity.
+                </div>
+                
+                <div class="input-area">
+                    <label for="code-input">>_ Paste Your Code</label>
+                    <textarea id="code-input" class="code-textarea" placeholder="void solve() {&#10;    // Paste your logic here&#10;}"></textarea>
+                    <button id="review-btn" style="background-color: #ea580c;">
+                        <span class="send-icon">🔍</span> Analyze Code
+                    </button>
+                </div>
+
+                <div id="review-response-box" class="response-box" style="margin-top: 25px;">
+                    Awaiting your code for review...
+                </div>
+            </section>
+
+            <section id="settings-section" style="display: none;">
+                <h2><span class="icon">⚙️</span> Preferences</h2>
+                
+                <div class="input-area" style="margin-bottom: 25px;">
+                    <label for="language-select">Preferred Programming Language</label>
+                    <select id="language-select" class="settings-dropdown">
+                        <option value="C++">C++</option>
+                        <option value="Java">Java</option>
+                        <option value="Python">Python</option>
+                        <option value="JavaScript">JavaScript</option>
+                    </select>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 5px;">The AI will tailor code snippets and complexity rules to this language.</p>
+                </div>
+
+                <div class="input-area">
+                    <label for="tone-select">Instructor Tone</label>
+                    <select id="tone-select" class="settings-dropdown">
+                        <option value="strict">Strict & Sarcastic Mentor</option>
+                        <option value="supportive">Gentle & Supportive Guide</option>
+                    </select>
+                </div>
+
+                <button id="save-settings-btn" style="margin-top: 30px; background-color: #10b981;">
+                    💾 Save Preferences
+                </button>
+                <div id="settings-msg" style="color: #10b981; margin-top: 10px; display: none;">Settings saved successfully!</div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
